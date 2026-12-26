@@ -1,0 +1,1 @@
+Integer placements through 18 vertices. Both constructions pass in their stated ranges.

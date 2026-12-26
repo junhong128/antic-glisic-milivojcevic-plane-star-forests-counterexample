@@ -25,7 +25,9 @@ c01236  a45b    978
 
 Every line uses all 13 vertices. The first six layers have ten edges each and the last two have nine. The [checker](check.py) compares the multiset of all 78 edges with the complete graph. The smallest absolute oriented double area among the 286 triples is four. For each pair of disjoint edges in the same layer, the checker verifies that one edge has its endpoints strictly on one side of the line through the other. It also rejects controls with a row missing, a row repeated and a changed point configuration.
 
-The lower bound in [Antić, Glišić and Milivojević, Conjecture 4](https://arxiv.org/pdf/2402.11044#page=11) gives 65/8, which requires at least nine layers. Eight suffice. In seven layers every vertex must center a star at least once to reach its twelve neighbors. Counting one center per nonempty star, at most 7 × 13 − 78 = 13 centers are available in total. Every vertex would therefore be a center exactly once. Two would share their unique layer, leaving no way to include their mutual edge. Thus eight is optimal.
+[Antić, Glišić and Milivojčević, Conjecture 4](https://arxiv.org/pdf/2402.11044#page=11) attributes the bound to Pach, Saghafian and Schnider. At n = 13 and k = 4 the bound is 65/8, which requires at least nine layers. Eight suffice even if every layer must use all points.
+
+Optimality follows from the classical star arboricity bound of Akiyama and Kano, *Path factors of a graph* (1985), as recalled by [Nie, Ren and Wu, p. 1](https://arxiv.org/pdf/2509.18567#page=1). Here is a direct proof for this instance. In seven layers every vertex must center a star at least once to reach its twelve neighbors. Counting one center per nonempty star, at most 7 × 13 − 78 = 13 centers are available in total. Every vertex would therefore be a center exactly once. Two would share their unique layer, leaving no way to include their mutual edge. Thus eight is optimal.
 
 ## A proposed general formula
 
@@ -37,7 +39,11 @@ Let fₖ(n) minimize the layer count over all point sets, with at most k nontriv
 | Even, n ≤ 2k | n/2 + 1 |
 | Even, n > 2k | n/2 + 2 |
 
-The [original abstract problem](https://arxiv.org/pdf/2306.13201#page=3) and the [abstract results of Nie, Ren and Wu](https://arxiv.org/abs/2509.18567) precede this analysis. We claim no priority for the abstract disproof. This construction addresses the minimum over placements. It does not prescribe a decomposition for a given convex drawing.
+### Relation to known results
+
+[Pach, Saghafian and Schnider, Conjecture 8 in the 2025 journal version](https://doi.org/10.1016/j.comgeo.2025.102186) concerns covers of an abstract complete graph. Our target above is the geometric formulation in Conjecture 4. [Nie, Ren and Wu, p. 2, Theorems 1.2 and 1.5 and the following paragraph](https://arxiv.org/pdf/2509.18567#page=2) already give the abstract lower bound n/2 + 2 for even n > 2k and attain it for n ≡ 4 (mod 12), k ≥ 4. Their work already refutes the abstract bound. The proposed construction here realizes the minima by straight segments for the full range in the table. A layer may omit points. Only stars containing edges count toward k.
+
+The placement matters. For convex point sets Theorem 1 of Pach, Saghafian and Schnider requires at least n−1 layers even without a star cap. [Kainen, Theorem 2](https://arxiv.org/pdf/2412.00971#page=3) permits one cross-cap page, where antipodal edges can be drawn together. That page is unavailable in the straight-line plane problem.
 
 ### Placement
 
@@ -66,8 +72,10 @@ The line through aᵢ,bᵢ separates earlier a vertices from earlier b vertices 
 
 Deleting bₜ removes the last layer entirely, yielding t+1 layers on 2t−1 points. For even n ≤ 2k use instead the paired stars of [Nie, Ren and Wu, p. 2](https://arxiv.org/pdf/2509.18567#page=2). In layer i connect aᵢ to all later a and earlier b vertices and bᵢ to all later b and earlier a vertices. Include the same-index matching as one further layer. To see planarity, the line through aᵢ,bᵢ separates earlier a vertices from later a and earlier b vertices. For an edge from bᵢ to a later b, use the lines of the aᵢ star. Both b endpoints lie on the negative side of each line from aᵢ to a later a (aab or reversed aba), and on the positive side of each line from an earlier b to aᵢ (bab). Same-index segments are pairwise disjoint by that table.
 
+[An additional check](layers.py) constructs integer coordinates realizing the table for up to nine pairs. It verifies the paired construction for even orders 4 through 18 and the four-star construction for odd orders 5 through 17 and even orders 10 through 18. It does not replace the induction.
+
 ### Lower bounds
 
 Count unused vertices temporarily as singleton stars and choose one center per star. In m layers the sum of the numbers d(v) of center appearances is nm − n(n−1)/2. A vertex never chosen as a center requires m ≥ n−1. Two vertices with d = 1 cannot center stars in the same layer. These facts give the odd bound by the same argument as for 13 vertices, and rule out m ≤ n/2 for even n.
 
-For n = 2t > 2k suppose m = t+1. All d are positive and sum to 3t. The count p of vertices with d = 1 satisfies t ≤ p ≤ t+1. A vertex u with d = 2 cannot share its two center layers with two distinct single-use centers v,w. If vw occurs at v, then w is a leaf of v there and a center together with u in its only other possible layer for uw. Thus uw is impossible. If p = t+1, every layer has a single-use center and at least one vertex has d = 2, a contradiction. Hence p = t and the others all have d = 2. The one layer free of single-use centers must contain all t of these as centers. Each such u must meet the single-use center from its other layer here. Thus these t stars are nontrivial, exceeding k. This completes the argument.
+For completeness we give a counting argument for the known even lower bound. For n = 2t > 2k suppose m = t+1. All d are positive and sum to 3t. The count p of vertices with d = 1 satisfies t ≤ p ≤ t+1. A vertex u with d = 2 cannot share its two center layers with two distinct single-use centers v,w. If vw occurs at v, then w is a leaf of v there and a center together with u in its only other possible layer for uw. Thus uw is impossible. If p = t+1, every layer has a single-use center and at least one vertex has d = 2, a contradiction. Hence p = t and the others all have d = 2. The one layer free of single-use centers must contain all t of these as centers. Each such u must meet the single-use center from its other layer here. Thus these t stars are nontrivial, exceeding k. This completes the argument.
